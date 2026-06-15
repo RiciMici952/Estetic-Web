@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTI_500</title>
+    
+    <!-- Подключаем специфический бруталистский шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Базовые настройки */
+        :root {
+            --bg-color: #0c0c0c; /* Очень глубокий серый, почти черный */
+            --text-color: #eeeeee;
+            --accent-color: #88ff00; /* Ярко-кислотный акцент (опционально) */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Fira Code', monospace; /* Моноширинный шрифт для текста */
+            font-weight: 300;
+            overflow: hidden; /* Чтобы шум не скроллился */
+        }
+
+        /* КОМПОНЕНТ ШУМА (GRAIN) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -150%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            /* Ссылка на текстуру шума (небольшой PNG) */
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3dy1ntdxYnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN1XnN3///+GjMqlAAAABnRSTlP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////QjD9PAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAatJREFUeNqsVtmOwyAMvPn//3lYAtreXqfNal8iGQwYmMXz/LwP/XF+f6+vb8/j8zn+7b7P+3x8vu8bftv38/n7Pj5fr8/j8zX++Zofn+fr8zn//P54vj7n+ecbXp/jN/54/P75XJ4/v+HzOT7Pr+Pr8/v6/J7Pnzef8/N7fn6vP8f553t4fr4f//H4fH4ez9fr+fn8fB4vz+fj9Xh8vj7P9+P5+T7eH8fj9fk4Po/H6/F5PB6fz8f5PJ8P59fP4f47fnmfr/Pj//u7X79f3+/f797Pr+//X/fP6+v7/fr9+v7/9ft+//5+/fX9fH2+X7/v9+f3/f58Pr++Xp8PZ9fXw9lzfv5/Pv7v6+f44/V4Pp5vz5dzPof/vfv+8fvx9Xh+/Dk/j7/nr+/v+8fX4+v78ffv9/fj79fv//v//Xj+9ft+//v+9vX8/fP+/fX5e75/969vX5//n+//8ff++Hl/fnx9fv5+/5+//+vP+fn1//379fn5+/H7+fz4ejw/X3+uz9fj//8Pz+fX8/f++Pr9fr5//X//fv39/Pj7ffp8fL78/u3v58fb5+//r4+H8+/r//vx/fj9///X+/P+/n39fH+/vj9fn2+/fz+/v8ff//r5+H5+vb9/fn+vPw8AAMX//wEGAOQyR//ZfP+dAAAAAElFTkSuQmCC');
+            opacity: 0.12; /* Насколько сильным будет шум */
+            z-index: 999; /* Всегда поверх всего */
+            pointer-events: none; /* Чтобы можно было кликать сквозь шум */
+            animation: noise-anim 0.2s infinite; /* Анимация мерцания */
+        }
+
+        /* Главный контейнер */
+        .container {
+            position: relative;
+            z-index: 10; /* Контент выше фона, но ниже шума */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* Эстетичный заголовок */
+        h1 {
+            font-family: 'Major Mono Display', monospace; /* Специфический шрифт */
+            font-size: 3rem;
+            line-height: 1;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: var(--text-color);
+        }
+
+        /* Описание */
+        p {
+            font-size: 1rem;
+            max-width: 400px;
+            margin-bottom: 40px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* Кнопка */
+        .cta-button {
+            font-family: 'Fira Code', monospace;
+            font-weight: 500;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--bg-color);
+            background-color: var(--text-color);
+            padding: 18px 40px;
+            border: 2px solid var(--text-color);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--text-color);
+            /* color: var(--accent-color); /* Или кислотный при наведении */
+            /* border-color: var(--accent-color); */
+        }
+
+        /* Футер */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.7rem;
+            color: #444;
+            letter-spacing: 1px;
+        }
+
+        /* АНИМАЦИЯ ШУМА */
+        @keyframes noise-anim {
+            0% { transform: translate(0,0); }
+            10% { transform: translate(-5%,-5%); }
+            20% { transform: translate(-10%,5%); }
+            30% { transform: translate(5%,-10%); }
+            40% { transform: translate(-5%,15%); }
+            50% { transform: translate(-10%,5%); }
+            60% { transform: translate(15%,0); }
+            70% { transform: translate(0,10%); }
+            80% { transform: translate(-15%,0); }
+            90% { transform: translate(10%,5%); }
+            100% { transform: translate(5%,0); }
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            p { font-size: 0.9rem; px; }
+            .cta-button { padding: 15px 30px; font-size: 0.8rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>WEb dESIGn Is nOT<br> a L_uxury.</h1>
+        <p>Ты платишь за результат, а не за их офис в центре. Эстетичные сайты. Честная цена (меньше €500). Только для тех, кто понимает.</p>
+        <a href="mailto:your@email.com" class="cta-button">Начать проект</a>
+        
+        <div class="footer">© ANTI_500.EST.2023</div>
+    </div>
+
+</body>
+</html>
